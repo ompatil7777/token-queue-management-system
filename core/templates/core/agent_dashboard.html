@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Agent dashboard</h1>
+<p class="muted">You are logged in as <strong>{{ agent.user.username }}</strong>. Use this screen to call the next customer and update their status.</p>
+<h2>Waiting tokens</h2>
+<table>
+  <tr>
+    <th>Token</th>
+    <th>Service</th>
+    <th>Actions</th>
+  </tr>
+  {% for token in active_tokens %}
+  <tr>
+    <td><span class="tag">{{ token.full_code }}</span></td>
+    <td>{{ token.service.name }}</td>
+    <td>
+      <a class="btn" href="{% url 'agent_call_next' token.service.id %}">Call next</a>
+      <a class="btn" style="background:#16a34a" href="{% url 'agent_update_token_status' token.id 'completed' %}">Complete</a>
+      <a class="btn" style="background:#dc2626" href="{% url 'agent_update_token_status' token.id 'no_show' %}">No‑show</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="3">No waiting customers.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

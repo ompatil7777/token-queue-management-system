@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Live queue</h1>
+<p class="muted">Top section shows tokens currently being served, bottom section shows the next numbers in line.</p>
+<div class="layout-two-columns">
+  <div>
+    <h2>Now serving</h2>
+    <table>
+      <tr>
+        <th>Token</th>
+        <th>Counter</th>
+        <th>Service</th>
+      </tr>
+      {% for token in current_tokens %}
+      <tr>
+        <td><span class="tag">{{ token.full_code }}</span></td>
+        <td>{{ token.counter.name }}</td>
+        <td>{{ token.service.name }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3">No tokens currently in service.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div>
+    <h2>Next tokens</h2>
+    <table>
+      <tr>
+        <th>Token</th>
+        <th>Service</th>
+      </tr>
+      {% for token in upcoming_tokens %}
+      <tr>
+        <td><span class="tag">{{ token.full_code }}</span></td>
+        <td>{{ token.service.name }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="2">No waiting tokens.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

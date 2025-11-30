@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Cancel Token {{ token.full_code }}</h1>
+<form method="post">
+  {% csrf_token %}
+  <p>Are you sure you want to cancel this token?</p>
+  <button type="submit">Yes, cancel</button>
+</form>
+{% endblock %}

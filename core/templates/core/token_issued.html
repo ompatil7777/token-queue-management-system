@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your token is ready</h1>
+<p class="muted">Show this code at the counter when your number appears on the display.</p>
+<div class="token-large">{{ token.full_code }}</div>
+<p>People ahead of you in this queue: <strong>{{ waiting_count }}</strong></p>
+<p>
+  <a class="btn" href="{% url 'customer_cancel_token' token.id %}">Cancel this token</a>
+  &nbsp;
+  <a class="btn" style="background:#6b7280" href="/">Back to start</a>
+</p>
+{% endblock %}

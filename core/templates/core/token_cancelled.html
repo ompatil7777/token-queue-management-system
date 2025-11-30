@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Token {{ token.full_code }} cancelled.</h1>
+<a href="{% url 'customer_new_token' %}">Get a new token</a>
+{% endblock %}

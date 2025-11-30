@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Get a Token</h1>
+<p class="muted">Choose the service you need. We will generate the next token in the queue.</p>
+<form method="post">
+  {% csrf_token %}
+  <div class="form-row">
+    <label for="service_id">Select service</label>
+    <select name="service_id" id="service_id">
+      {% for service in services %}
+        <option value="{{ service.id }}">{{ service.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit">Get my token</button>
+</form>
+{% endblock %}
